@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Liceo Monte Horeb - 15º Aniversario</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; line-height: 1.6; color: #222; background: #fff; }
+
+    /* Encabezado fijo */
+    header {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      background: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      z-index: 1000;
+    }
+    header .logo { font-weight: bold; font-size: 1.2em; display: flex; align-items: center; }
+    .logo-img {
+      width: 50px; height: 50px; border-radius: 50%;
+      object-fit: cover; margin-right: 10px;
+      border: 2px solid #00afb9;
+    }
+    nav ul { display: flex; list-style: none; }
+    nav ul li { margin-left: 20px; }
+    nav ul li a { text-decoration: none; color: #222; font-weight: bold; }
+
+    /* Secciones */
+    .seccion {
+      display: none;
+      padding: 120px 20px 60px; /* espacio por header fijo */
+      min-height: 100vh;
+    }
+    .seccion.activa { display: block; }
+
+    /* Contenedor de secciones tipo tarjeta */
+    .section-card {
+      background: #fff;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      padding: 30px;
+      margin: 40px auto;
+      max-width: 1200px;
+    }
+
+    /* Títulos de cada tarjeta */
+    .section-card h1, 
+    .section-card h2 {
+      text-align: center;
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #333;
+      font-family: "Comic Neue", "Poppins", sans-serif;
+    }
+    .section-card h3 {
+      font-size: 20px;
+      margin: 15px 0;
+      color: #555;
+    }
+    .section-card p, 
+    .section-card iframe, 
+    .section-card img {
+      max-width: 100%;
+      border-radius: 12px;
+    }
+
+    /* Carrusel */
+    .carrusel {
+      position: relative;
+      max-width: 800px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    }
+    .carrusel img { width: 100%; display: none; }
+    .carrusel img.activo { display: block; }
+    .carrusel button {
+      position: absolute; top: 50%;
+      transform: translateY(-50%);
+      background: rgba(0,0,0,0.5);
+      color: #fff; border: none; padding: 10px;
+      cursor: pointer;
+    }
+    .carrusel .prev { left: 10px; }
+    .carrusel .next { right: 10px; }
+
+    /* Noticias y bloques */
+    .noticia { margin-bottom: 20px; }
+    .noticias-bloque {
+      background: #fff;
+      border: 2px solid #00afb9;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 30px 0;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .noticias-bloque h2 {
+      font-size: 1.5em;
+      margin-bottom: 20px;
+      color: #00afb9;
+    }
+
+    /* Videos */
+    .videos-youtube {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
+      margin: 20px 0;
+    }
+    .videos-youtube iframe {
+      width: 100%; height: 180px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+    .reels-tiktok {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 15px;
+    }
+    .reels-tiktok blockquote {
+      border-radius: 15px !important;
+      overflow: hidden;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Contacto */
+    form input, form textarea {
+      display: block; width: 100%;
+      margin-bottom: 10px; padding: 8px;
+      border: 1px solid #ccc; border-radius: 5px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: linear-gradient(to right, #00afb9, #fed9b7);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Encabezado -->
+  <header>
+    <div class="logo">
+      <img src="logo.png" alt="Logo Liceo" class="logo-img">
+      <span>Liceo Monte Horeb</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="mostrarSeccion('inicio')">Inicio</a></li>
+        <li><a href="#" onclick="mostrarSeccion('nosotros')">Sobre Nosotros</a></li>
+        <li><a href="#" onclick="mostrarSeccion('aniversario')">15° Aniversario</a></li>
+        <li><a href="#" onclick="mostrarSeccion('galeria')">Galería</a></li>
+        <li><a href="#" onclick="mostrarSeccion('noticias')">Noticias</a></li>
+        <li><a href="#" onclick="mostrarSeccion('contacto')">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Inicio -->
+  <section id="inicio" class="seccion activa">
+    <div class="section-card">
+      <h1>Bienvenidos al Liceo Monte Horeb</h1>
+      <p>Celebramos con orgullo nuestro 15º aniversario.</p>
+      <div class="carrusel">
+        <img src="https://picsum.photos/800/400?random=1" class="activo">
+        <img src="https://picsum.photos/800/400?random=2">
+        <img src="https://picsum.photos/800/400?random=3">
+        <button class="prev" onclick="moverCarrusel(-1)">❮</button>
+        <button class="next" onclick="moverCarrusel(1)">❯</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sobre Nosotros -->
+  <section id="nosotros" class="seccion">
+    <div class="section-card">
+      <h2>Sobre Nosotros</h2>
+      <p>El Liceo Monte Horeb fue fundado con la misión de formar estudiantes íntegros...</p>
+      <p><strong>Misión:</strong> Proveer una educación de calidad basada en valores.</p>
+      <p><strong>Visión:</strong> Ser un referente educativo en la región.</p>
+    </div>
+  </section>
+
+  <!-- Aniversario -->
+  <section id="aniversario" class="seccion">
+    <div class="section-card">
+      <h2>15° Aniversario</h2>
+      <p>La celebración se llevará a cabo el 15 de septiembre con diversas actividades:</p>
+      <ul>
+        <li>Desfile conmemorativo</li>
+        <li>Presentaciones artísticas</li>
+        <li>Concurso de talentos</li>
+        <li>Feria gastronómica</li>
+      </ul>
+      <img src="https://picsum.photos/600/300?random=4" alt="Aniversario">
+    </div>
+  </section>
+
+  <!-- Galería -->
+  <section id="galeria" class="seccion">
+    <div class="section-card">
+      <h2>Galería de Fotos</h2>
+      <!-- aquí tu carrusel de galería -->
+    </div>
+  </section>
+
+  <!-- Noticias -->
+  <section id="noticias" class="seccion">
+    <div class="section-card">
+      <h2>Noticias</h2>
+      <div class="noticia">
+        <h3>Nuevo Laboratorio de Ciencias</h3>
+        <p>Se inauguró un moderno laboratorio equipado para los estudiantes...</p>
+      </div>
+      <div class="noticia">
+        <h3>Competencia Deportiva</h3>
+        <p>El liceo participó en los juegos intercolegiales obteniendo el primer lugar...</p>
+      </div>
+      <div class="noticia">
+        <h3>Feria del Libro</h3>
+        <p>Se llevó a cabo la feria del libro con invitados especiales y escritores locales...</p>
+      </div>
+
+      <div class="noticias-bloque">
+        <h2>🎥 Videos de YouTube</h2>
+        <div class="videos-youtube">
+          <iframe src="https://www.youtube.com/embed/VIDEOID1"></iframe>
+          <iframe src="https://www.youtube.com/embed/VIDEOID2"></iframe>
+        </div>
+      </div>
+
+      <div class="noticias-bloque">
+        <h2>📱 Reels de TikTok</h2>
+        <div class="reels-tiktok">
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@scout2015/video/6718335390845095173" data-video-id="6718335390845095173" style="max-width: 300px;min-width: 200px;">
+            <section></section>
+          </blockquote>
+          <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@scout2015/video/6718335405672567045" data-video-id="6718335405672567045" style="max-width: 300px;min-width: 200px;">
+            <section></section>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contacto -->
+  <section id="contacto" class="seccion">
+    <div class="section-card">
+      <h2>Contacto</h2>
+      <p><strong>Dirección:</strong> Calle Principal #123, Ciudad</p>
+      <p><strong>Teléfono:</strong> +502 1234-5678</p>
+      <p><strong>Email:</strong> info@liceomontehoreb.edu.gt</p>
+      <form>
+        <input type="text" placeholder="Tu Nombre">
+        <input type="email" placeholder="Tu Correo">
+        <textarea placeholder="Tu Mensaje"></textarea>
+        <input type="submit" value="Enviar">
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2025 Liceo Monte Horeb. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // Navegación entre secciones
+    function mostrarSeccion(id) {
+      document.querySelectorAll('.seccion').forEach(sec => sec.classList.remove('activa'));
+      document.getElementById(id).classList.add('activa');
+    }
+
+    // Carrusel
+    let indice = 0;
+    function moverCarrusel(n) {
+      const imagenes = document.querySelectorAll('.carrusel img');
+      imagenes[indice].classList.remove('activo');
+      indice = (indice + n + imagenes.length) % imagenes.length;
+      imagenes[indice].classList.add('activo');
+    }
+    setInterval(() => { moverCarrusel(1); }, 3000);
+  </script>
+  <script async src="https://www.tiktok.com/embed.js"></script>
+</body>
+</html>
